@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morocho Casero — Pide tu morocho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #4a1c6b;
+      --purple: #6b2d8b;
+      --purple-light: #9b59b6;
+      --cream: #fdf6f0;
+      --gold: #d4a017;
+      --text: #2d1b3d;
+      --white: #ffffff;
+      --shadow: 0 10px 40px rgba(74, 28, 107, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f8eef5 0%, #fdf6f0 50%, #f0e6f5 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: white;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(74, 28, 107, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 140%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--purple-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: #5a4a6a;
+      max-width: 480px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .morocho-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(107, 45, 139, 0.3));
+    }
+
+    /* Main container */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 1.2rem 3rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2rem 1.6rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(155, 89, 182, 0.12);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--purple-dark);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: var(--purple-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid #e8dff0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #faf7fc;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--purple-light);
+      box-shadow: 0 0 0 4px rgba(155, 89, 182, 0.15);
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Quantity */
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .qty-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--purple);
+      background: white;
+      color: var(--purple);
+      font-size: 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .qty-btn:hover {
+      background: var(--purple);
+      color: white;
+    }
+
+    #cantidad {
+      width: 60px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Location section */
+    .location-box {
+      background: linear-gradient(135deg, #f8f0fc, #fdf6f0);
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin-bottom: 1.25rem;
+      border: 1px dashed var(--purple-light);
+    }
+
+    .location-box h3 {
+      font-size: 0.95rem;
+      color: var(--purple);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--purple);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn-location:hover {
+      background: var(--purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-location:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    #ubicacion-status {
+      font-size: 0.85rem;
+      color: #5a4a6a;
+      margin-top: 0.3rem;
+    }
+
+    #ubicacion-status.success {
+      color: #2e7d32;
+    }
+
+    #ubicacion-status.error {
+      color: #c62828;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.3rem;
+    }
+
+    .option-chip {
+      position: relative;
+    }
+
+    .option-chip input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .option-chip label {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #f3e8f9;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      margin: 0;
+    }
+
+    .option-chip input:checked + label {
+      background: var(--purple);
+      color: white;
+      border-color: var(--purple-dark);
+    }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+      box-shadow: 0 6px 20px rgba(107, 45, 139, 0.35);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(107, 45, 139, 0.45);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* Success message */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-message .icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .success-message h2 {
+      color: var(--purple-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-message p {
+      color: #5a4a6a;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-new {
+      background: var(--purple);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: #8a7a9a;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Morocho <span>Casero</span></div>
+    <div class="tagline">El verdadero sabor de la tradición </div>
+  </header>
+
+  <section class="hero">
+    <span class="morocho-emoji"></span>
+    <h1>Pide tu Morocho</h1>
+    <p>Calientito, cremoso y con el toque de canela que te recuerda a casa. Entrega a domicilio.</p>
+  </section>
+
+  <div class="container">
+    <div class="card" id="form-card">
+      <h2> Completa tu pedido</h2>
+
+      <form id="pedido-form">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: María López" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono / WhatsApp</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Ej: 0987654321" required>
+        </div>
+
+        <div class="form-group">
+          <label>Cantidad de vasos / porciones</label>
+          <div class="quantity-control">
+            <button type="button" class="qty-btn" id="menos">−</button>
+            <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="20" readonly>
+            <button type="button" class="qty-btn" id="mas">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Opciones (elige las que quieras)</label>
+          <div class="options">
+            <div class="option-chip">
+              <input type="checkbox" id="con-leche" name="opciones" value="Con leche">
+              <label for="con-leche"> Con leche</label>
+            </div>
+            <div class="option-chip">
+              <input type="checkbox" id="con-canela" name="opciones" value="Extra canela" checked>
+              <label for="con-canela">🌿 Extra canela</label>
+            </div>
+            <div class="option-chip">
+              <input type="checkbox" id="con-panela" name="opciones" value="Con panela">
+              <label for="con-panela"> Con panela</label>
+            </div>
+            <div class="option-chip">
+              <input type="checkbox" id="caliente" name="opciones" value="Bien caliente" checked>
+              <label for="caliente"> Bien caliente</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="location-box">
+          <h3> Ubicación de entrega</h3>
+          <button type="button" class="btn-location" id="btn-ubicacion">
+            📡 Usar mi ubicación actual
+          </button>
+          <div id="ubicacion-status">O escribe tu dirección abajo</div>
+
+          <div class="form-group" style="margin-top: 1rem; margin-bottom: 0.8rem;">
+            <label for="direccion">Dirección completa</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Calle, número, barrio, referencia..." required>
+          </div>
+
+          <div class="row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="ciudad">Ciudad</label>
+              <input type="text" id="ciudad" name="ciudad" placeholder="Ej: Quito" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="referencia">Referencia</label>
+              <input type="text" id="referencia" name="referencia" placeholder="Cerca de...">
+            </div>
+          </div>
+
+          <input type="hidden" id="latitud" name="latitud">
+          <input type="hidden" id="longitud" name="longitud">
+        </div>
+
+        <div class="form-group">
+          <label for="notas">Notas adicionales (opcional)</label>
+          <textarea id="notas" name="notas" placeholder="Ej: Tocar el timbre, dejar en portería..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit"> Confirmar pedido</button>
+      </form>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div class="card success-message" id="success-card">
+      <div class="icon"></div>
+      <h2>¡Pedido recibido!</h2>
+      <p id="success-text">Gracias por tu pedido. Te contactaremos pronto para confirmar la entrega.</p>
+      <button class="btn-new" id="btn-nuevo">Hacer otro pedido</button>
+    </div>
+  </div>
+
+  <footer>
+    Morocho Casero · Hecho con  y maíz morocho
+  </footer>
+
+  <script>
+    // Controles de cantidad
+    const cantidadInput = document.getElementById('cantidad');
+    document.getElementById('menos').addEventListener('click', () => {
+      let val = parseInt(cantidadInput.value);
+      if (val > 1) cantidadInput.value = val - 1;
+    });
+    document.getElementById('mas').addEventListener('click', () => {
+      let val = parseInt(cantidadInput.value);
+      if (val < 20) cantidadInput.value = val + 1;
+    });
+
+    // Geolocalización
+    const btnUbicacion = document.getElementById('btn-ubicacion');
+    const statusEl = document.getElementById('ubicacion-status');
+    const latInput = document.getElementById('latitud');
+    const lonInput = document.getElementById('longitud');
+    const direccionInput = document.getElementById('direccion');
+    const ciudadInput = document.getElementById('ciudad');
+
+    btnUbicacion.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'Tu navegador no soporta geolocalización';
+        statusEl.className = 'error';
+        return;
+      }
+
+      btnUbicacion.disabled = true;
+      btnUbicacion.textContent = '⏳ Obteniendo ubicación...';
+      statusEl.textContent = 'Buscando tu posición...';
+      statusEl.className = '';
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          latInput.value = lat.toFixed(6);
+          lonInput.value = lon.toFixed(6);
+
+          statusEl.textContent = `Ubicación capturada: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+          statusEl.className = 'success';
+
+          // Intentar reverse geocoding con Nominatim (OpenStreetMap)
+          try {
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`,
+              { headers: { 'Accept-Language': 'es' } }
+            );
+            const data = await response.json();
+            if (data && data.address) {
+              const addr = data.address;
+              const partes = [];
+              if (addr.road) partes.push(addr.road);
+              if (addr.house_number) partes.push(addr.house_number);
+              if (addr.suburb || addr.neighbourhood) partes.push(addr.suburb || addr.neighbourhood);
+              
+              if (partes.length) {
+                direccionInput.value = partes.join(', ');
+              }
+              if (addr.city || addr.town || addr.village) {
+                ciudadInput.value = addr.city || addr.town || addr.village;
+              }
+              statusEl.textContent = '¡Ubicación y dirección detectadas correctamente!';
+            }
+          } catch (e) {
+            // Si falla el reverse geocoding, al menos tenemos lat/lon
+            statusEl.textContent = 'Ubicación GPS capturada. Completa la dirección manualmente.';
+          }
+
+          btnUbicacion.disabled = false;
+          btnUbicacion.textContent = ' Usar mi ubicación actual';
+        },
+        (error) => {
+          let msg = 'No se pudo obtener la ubicación. ';
+          if (error.code === 1) msg += 'Permiso denegado.';
+          else if (error.code === 2) msg += 'Posición no disponible.';
+          else msg += 'Tiempo de espera agotado.';
+          statusEl.textContent = msg + ' Escribe tu dirección manualmente.';
+          statusEl.className = 'error';
+          btnUbicacion.disabled = false;
+          btnUbicacion.textContent = ' Usar mi ubicación actual';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    // Envío del formulario
+    const form = document.getElementById('pedido-form');
+    const formCard = document.getElementById('form-card');
+    const successCard = document.getElementById('success-card');
+    const successText = document.getElementById('success-text');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value;
+      const telefono = document.getElementById('telefono').value;
+      const cantidad = cantidadInput.value;
+      const direccion = direccionInput.value;
+      const ciudad = ciudadInput.value;
+      const referencia = document.getElementById('referencia').value;
+      const notas = document.getElementById('notas').value;
+      const lat = latInput.value;
+      const lon = lonInput.value;
+
+      const opciones = Array.from(document.querySelectorAll('input[name="opciones"]:checked'))
+        .map(el => el.value);
+
+      // Construir mensaje para WhatsApp (opcional)
+      let mensaje ;  `*Nuevo pedido de Morocho*%0A%0A`;
+      mensaje += ` *Nombre:* ${nombre}%0A`;
+      mensaje += ` *Teléfono:* ${telefono}%0A`;
+      mensaje += ` *Cantidad:* ${cantidad}%0A`;
+      if (opciones.length) mensaje += ` *Opciones:* ${opciones.join(', ')}%0A`;
+      mensaje += ` *Dirección:* ${direccion}, ${ciudad}%0A`;
+      if (referencia) mensaje += ` *Referencia:* ${referencia}%0A`;
+      if (lat && lon) mensaje += ` *GPS:* ${lat}, ${lon}%0A`;
+      if (notas) mensaje += ` *Notas:* ${notas}%0A`;
+
+      // Mostrar confirmación
+      formCard.style.display = 'none';
+      successCard.classList.add('show');
+      successText.innerHTML = `
+        Gracias <strong>${nombre}</strong>.<br>
+        Pediste <strong>${cantidad}</strong> porción(es) de morocho<br>
+        para entregar en <strong>${direccion}, ${ciudad}</strong>.<br><br>
+        Te contactaremos al <strong>${telefono}</strong> para confirmar.
+      `;
+
+      // Opcional: abrir WhatsApp (descomenta y pon tu número)
+      const numeroWhatsApp = '593981791747'; // Cambia por tu número
+        window.open(`https://wa.me/${numeroWhatsApp}?text=${mensaje}`, '_blank');
+    });
+
+    document.getElementById('btn-nuevo').addEventListener('click', () => {
+      form.reset();
+      cantidadInput.value = 1;
+      latInput.value = '';
+      lonInput.value = '';
+      statusEl.textContent = 'O escribe tu dirección abajo';
+      statusEl.className = '';
+      formCard.style.display = 'block';
+      successCard.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
